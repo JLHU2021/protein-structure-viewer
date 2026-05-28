@@ -1,0 +1,45 @@
+# GitHub Pages Auto Deploy / GitHub Pages 自动部署
+# Deploys the site on every push to main branch
+# 每次推送到 main 分支时自动部署站点
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:  # Allow manual trigger / 允许手动触发
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout / 检出代码
+        uses: actions/checkout@v4
+
+      - name: Setup Pages / 配置 Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact / 上传构建产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repo (single HTML file project)
+          # 上传整个仓库（单 HTML 文件项目）
+          path: '.'
+
+      - name: Deploy to GitHub Pages / 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
