@@ -1,5 +1,9 @@
 # Protein Structure Viewer 🧬 / 蛋白质三维结构可视化工具
 
+> **Superseded by [ProteoVista](https://github.com/JLHU2021/ProteoVista)** — a rebuilt viewer that adds one-click structure comparison: automatic superposition, RMSD/TM-score and per-residue deviation. This repository stays available as the original, lighter 3Dmol.js tool.
+>
+> **已由 [ProteoVista](https://github.com/JLHU2021/ProteoVista) 取代** —— 重写版增加了一键结构比对：自动叠合、RMSD/TM-score、逐残基偏差。本仓库作为更轻量的 3Dmol.js 原始版本保留。
+
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-brightgreen)](https://jlhu2021.github.io/protein-structure-viewer/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
