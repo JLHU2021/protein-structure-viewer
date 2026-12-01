@@ -18,3 +18,4 @@ package-lock.json
 # Temp files
 *.tmp
 *.bak
+.qwen/
